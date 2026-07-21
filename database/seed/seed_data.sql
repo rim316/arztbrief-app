@@ -8,9 +8,9 @@
 -- Test User (password: demo123)
 -- ============================================
 -- Password hash generated with bcrypt for 'demo123'
-INSERT INTO users (username, password_hash, email) VALUES
-('dr.kardio', '$2b$12$w4nktD08hHBtmP1Fdi9AE.rY9M/tkwBzTIMsfELUs/AlYyEDFEhk.', 'kardio@demo.test');
-
+INSERT INTO users (username, password_hash, email)
+VALUES ('dr.kardio', '<bcrypt-hash>', 'kardio@demo.test')
+ON CONFLICT (username) DO NOTHING;
 -- ============================================
 -- Synthetic Patients (obviously fake)
 -- ============================================
