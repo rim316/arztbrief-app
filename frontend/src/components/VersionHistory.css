@@ -1,0 +1,151 @@
+.version-history {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.version-history h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+  font-size: 1.25rem;
+}
+
+.version-timeline {
+  position: relative;
+}
+
+.version-entry {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.version-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 1rem;
+  min-width: 40px;
+}
+
+.version-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.version-line {
+  width: 2px;
+  flex: 1;
+  background: #cbd5e0;
+  margin-top: 4px;
+  min-height: 20px;
+}
+
+.version-content {
+  flex: 1;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.version-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.version-header:hover {
+  background-color: #f7fafc;
+}
+
+.version-meta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.version-action {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.version-section {
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.version-date {
+  color: #718096;
+  font-size: 0.85rem;
+}
+
+.version-toggle {
+  background: none;
+  border: none;
+  color: #4a5568;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.version-details {
+  padding: 1rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f7fafc;
+}
+
+.version-text h4 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #2d3748;
+  font-size: 1rem;
+}
+
+.section-content {
+  margin-bottom: 1rem;
+}
+
+.section-content strong {
+  display: block;
+  color: #2d3748;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.section-content p {
+  margin: 0;
+  color: #4a5568;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  background: white;
+  padding: 0.75rem;
+  border-radius: 4px;
+  border-left: 3px solid #cbd5e0;
+}
+
+.version-history-loading,
+.version-history-error,
+.version-history-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #718096;
+  font-style: italic;
+}
+
+.version-history-error {
+  color: #e53e3e;
+}

@@ -1,0 +1,138 @@
+% German Cardiology Medical Letter Template
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{geometry}
+\usepackage{parskip}
+\usepackage{times}
+
+% Page layout
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2cm,
+    bottom=2cm
+}
+
+% No page numbers
+\pagestyle{empty}
+
+\begin{document}
+
+% Sender address (placeholder - would be practice details)
+\textbf{Kardiologische Praxis}\\
+Dr. med. {{ author_name }}\\
+Musterstraße 1\\
+80331 München\\
+Tel: +49 89 12345678\\
+Fax: +49 89 12345679
+
+\vspace{1cm}
+
+% Recipient address
+{% if recipient_institution %}
+{{ recipient_institution }}\\
+{% endif %}
+{% if recipient_department %}
+{{ recipient_department }}\\
+{% endif %}
+{% if recipient_title and recipient_name %}
+{{ recipient_title }} {{ recipient_name }}\\
+{% endif %}
+{% if recipient_address %}
+{{ recipient_address }}\\
+{% endif %}
+{% if recipient_postal_code and recipient_city %}
+{{ recipient_postal_code }} {{ recipient_city }}
+{% endif %}
+
+\vspace{1.5cm}
+
+% Date and subject
+\textbf{Datum:} {{ letter_date }}
+
+\vspace{0.5cm}
+
+{% if betreff %}
+\textbf{Betreff:} {{ betreff }}
+{% else %}
+\textbf{Betreff:} Arztbrief
+{% endif %}
+
+\vspace{0.5cm}
+
+% Patient data
+\textbf{Patient:} {{ patient_name }}\\
+\textbf{Geburtsdatum:} {{ patient_dob }}\\
+{% if patient_id %}
+\textbf{Patienten-Nr.:} {{ patient_id }}
+{% endif %}
+
+\vspace{1cm}
+
+% Greeting
+Sehr geehrte Kollegin, sehr geehrter Kollege,
+
+\vspace{0.5cm}
+
+% Sections
+{% if anamnese %}
+\section*{Anamnese}
+{{ anamnese }}
+{% endif %}
+
+{% if diagnosen %}
+\section*{Diagnosen}
+{{ diagnosen }}
+{% endif %}
+
+{% if befunde %}
+\section*{Befunde}
+{{ befunde }}
+{% endif %}
+
+{% if untersuchungen %}
+\section*{Untersuchungen}
+{{ untersuchungen }}
+{% endif %}
+
+{% if medikation %}
+\section*{Medikation}
+{{ medikation }}
+{% endif %}
+
+{% if therapie %}
+\section*{Therapie}
+{{ therapie }}
+{% endif %}
+
+{% if beurteilung %}
+\section*{Beurteilung}
+{{ beurteilung }}
+{% endif %}
+
+{% if empfehlungen %}
+\section*{Empfehlungen}
+{{ empfehlungen }}
+{% endif %}
+
+{% if weiterbehandlung %}
+\section*{Weiterbehandlung}
+{{ weiterbehandlung }}
+{% endif %}
+
+\vspace{1cm}
+
+% Closing
+Mit kollegialen Grüßen
+
+\vspace{1.5cm}
+
+{{ author_name }}\\
+Facharzt für Kardiologie
+
+\end{document}

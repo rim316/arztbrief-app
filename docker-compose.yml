@@ -1,0 +1,103 @@
+# ============================================================================
+# eArztbrief System - Docker Compose Configuration
+# ============================================================================
+# AI-Assisted Electronic Medical Letter System for German Cardiologists
+#
+# Commands:
+#   docker compose up -d --build  # Start all services in background
+#   docker compose down           # Stop services
+#   docker compose logs -f        # View logs
+#   docker compose ps             # Check service status
+# ============================================================================
+
+version: '3.8'
+
+services:
+  # --------------------------------------------------------------------------
+  # DATABASE - PostgreSQL 15
+  # --------------------------------------------------------------------------
+  database:
+    image: postgres:15-alpine
+    container_name: arztbrief-db
+    environment:
+      POSTGRES_DB: arztbrief
+      POSTGRES_USER: arztbrief_user
+      POSTGRES_PASSWORD: arztbrief_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arztbrief_user -d arztbrief"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  # --------------------------------------------------------------------------
+  # BACKEND - FastAPI + Faster Whisper + LaTeX
+  # --------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: arztbrief-backend
+    environment:
+      DATABASE_URL: postgresql://arztbrief_user:arztbrief_pass@database:5432/arztbrief
+      # LLM configuration (Bayer internal API)
+      SECRET_1: ${SECRET_1:-}
+      API_KEY: ${API_KEY:-}
+      SECRET_2: ${SECRET_2:-gpt-4}
+      # SMTP configuration (optional for email sending)
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    volumes:
+      - ./backend:/app
+      - backend_data:/data
+    ports:
+      - "3000:3000"
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  # --------------------------------------------------------------------------
+  # FRONTEND - React + nginx
+  # --------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: arztbrief-frontend
+    ports:
+      - "8080:80"
+    volumes:
+      # Mount local nginx config with API proxy for development
+      - ./frontend/nginx.local.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  backend_data:
