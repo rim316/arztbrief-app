@@ -25,7 +25,7 @@ services:
       POSTGRES_PASSWORD: arztbrief_pass
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./database/init:/docker-entrypoint-initdb.d
+      #- ./database/init:/docker-entrypoint-initdb.d
     ports:
       - "5432:5432"
     healthcheck:
